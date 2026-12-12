@@ -1,58 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🔗 QR Code Link Manager (QRVault)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis **Laravel** untuk manajemen tautan (*URL/Link Management*) yang dilengkapi dengan fitur pembuatan dan pengunduhan **QR Code** secara otomatis dalam format vektor (`SVG`), pengelompokan kategori, serta sistem isolasi akun pengguna (*Multi-User Account Isolation*).
 
-## About Laravel
+Proyek ini disusun dan dikembangkan untuk memenuhi Tugas Akhir Mata Kuliah **Pemrograman Web 2**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+🌐 **Live Demo:** [https://qrvault.site.je](https://qrvault.site.je)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 👥 Tim Pengembang
 
-## Learning Laravel
+| Nama | Peran & Kontribusi Utama |
+| :--- | :--- |
+| **Moza** | Perancangan Konsep, Desain Basis Data Relasional, Arsitektur Back-End & Integrasi Library QR Code |
+| **Mohamad Ilham** | Pengembangan Antarmuka (UI/UX Tailwind CSS), Implementasi CRUD, Filter Multi-Parameter & Deployment |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✨ Fitur Utama
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Autentikasi & Isolasi Akun Pengguna:** Setiap pengguna memiliki ruang kerja (*dashboard*) privat sehingga data tautan dan kategori antar-akun tidak saling tercampur.
+- **Manajemen Tautan (CRUD Lengkap):** Tambah, lihat, ubah (*edit*), dan hapus tautan dengan validasi URL serta dialog konfirmasi interaktif.
+- **Generator QR Code Otomatis:** Setiap tautan yang disimpan langsung menghasilkan QR Code unik yang siap dipindai.
+- **Unduh QR Code Format SVG:** Pengguna dapat mengunduh file QR Code dalam format `.svg` beresolusi tajam (*scalable*) untuk kebutuhan cetak maupun digital.
+- **Manajemen Kategori & Filter Multi-Parameter:** Pengelompokan tautan berdasarkan kategori serta pencarian cepat berdasarkan kata kunci dan filter kategori secara bersamaan.
+- **Antarmuka Responsif:** Tampilan dashboard berbasis kartu (*card-based layout*) yang bersih dan responsif di berbagai ukuran layar.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🛠️ Teknologi yang Digunakan
 
-```bash
-composer require laravel/boost --dev
+- **Back-End Framework:** Laravel 13 (PHP 8.4)
+- **Front-End Styling:** Tailwind CSS & Blade Templating Engine
+- **QR Code Package:** `linkxtr/laravel-qrcode`
+- **Database:** MySQL
+- **Hosting & Deployment:** InfinityFree
 
-php artisan boost:install
-```
+---
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 🗄️ Struktur Basis Data
 
-## Contributing
+Aplikasi ini menggunakan basis data relasional MySQL dengan **3 tabel utama** yang saling berelasi:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **`users`** — Menyimpan data kredensial dan profil pengguna terdaftar.
+2. **`categories`** — Menyimpan daftar kategori tautan yang terhubung dengan masing-masing pengguna (`user_id`).
+3. **`links`** — Menyimpan informasi judul, URL tujuan, data QR Code, serta relasi ke tabel `users` (`user_id`) dan `categories` (`category_id`).
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🚀 Cara Menjalankan Proyek di Lokal (Localhost)
 
-## Security Vulnerabilities
+Jika ingin menjalankan proyek ini di komputer lokal menggunakan Laragon / XAMPP:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. **Clone repositori ini:**
+   ```bash
+   git clone https://github.com/username-kamu/nama-repositori-kamu.git
+   cd nama-repositori-kamu
+   ```
 
-## License
+2. **Install dependensi PHP dan Node.js:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. **Salin file konfigurasi environment:**
+   ```bash
+   cp .env.example .env
+   ```
+
+4. **Generate Application Key:**
+   ```bash
+   php artisan key:generate
+   ```
+
+5. **Konfigurasi database di file `.env`:**
+   Sesuaikan nama database, username, dan password MySQL lokal kamu:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=proyek_qr_code
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+6. **Jalankan migrasi tabel & kompilasi aset front-end:**
+   ```bash
+   php artisan migrate
+   npm run build
+   ```
+
+7. **Jalankan server lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi melalui browser di `http://127.0.0.1:8000`.
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dibuat untuk keperluan akademik dan pembelajaran Mata Kuliah Pemrograman Web 2.
