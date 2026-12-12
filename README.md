@@ -12,8 +12,8 @@ Proyek ini disusun dan dikembangkan untuk memenuhi Tugas Akhir Mata Kuliah **Pem
 
 | Nama | Peran & Kontribusi Utama |
 | :--- | :--- |
-| **Moza** | Perancangan Konsep, Desain Basis Data Relasional, Arsitektur Back-End & Integrasi Library QR Code |
 | **Mohamad Ilham** | Pengembangan Antarmuka (UI/UX Tailwind CSS), Implementasi CRUD, Filter Multi-Parameter & Deployment |
+| **Moza Naufal Gading Ash Zaky** | Perancangan Konsep, Desain Basis Data Relasional, Arsitektur Back-End & Integrasi Library QR Code |
 
 ---
 
